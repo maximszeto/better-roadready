@@ -290,7 +290,7 @@ fun DrivingScreen() {
                         * adding one to the drives */
 
                         if (!isDriving) {
-                            drives++
+                            drives+= 1
                             endTime = SystemClock.elapsedRealtime()
 
 
