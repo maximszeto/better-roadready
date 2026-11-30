@@ -203,8 +203,6 @@ fun HomeScreen() {
 
             Spacer(modifier = Modifier.weight(1f))
 
-            Text(text = "Total Amount of Drives = $drives", modifier = Modifier.padding(10.dp))
-
         }
     }
 }
