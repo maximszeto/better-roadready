@@ -236,7 +236,7 @@ fun DrivingScreen() {
 
             var isDriving by remember { mutableStateOf(false) }
 
-            var drives by remember { mutableIntStateOf(0) }
+            val driveCount by driveDao.observeDriveCount().collectAsState(initial = 0)
 
             var startTime by remember { mutableLongStateOf(0L) }
 
@@ -246,7 +246,7 @@ fun DrivingScreen() {
 
             // Text(text = formatTime(drivingTime))
 
-            Text(text = "Total Drives: $drives")
+            Text(text = "Total Drives: $driveCount")
 
             Spacer(modifier = Modifier.weight(1f))
 
@@ -284,7 +284,6 @@ fun DrivingScreen() {
                         * adding one to the drives */
 
                         if (!isDriving) {
-                            drives+= 1
                             endTime = SystemClock.elapsedRealtime()
 
 
