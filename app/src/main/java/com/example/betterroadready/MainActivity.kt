@@ -400,6 +400,9 @@ interface DriveDao {
 
     @Query("SELECT * FROM drives ORDER BY startTime DESC")
     fun observeAllDrives(): Flow<List<Drive>>
+
+    @Query("SELECT COUNT(*) FROM drives")
+    fun observeDriveCount(): Flow<Int>
 }
 
 @Database(
