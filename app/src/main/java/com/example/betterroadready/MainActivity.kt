@@ -201,11 +201,7 @@ fun HomeScreen() {
         {
             Text(text = "Better RoadReady")
 
-            var drives by remember { mutableIntStateOf(value = 0) }
-
             Spacer(modifier = Modifier.weight(1f))
-
-            var isDriving by remember { mutableStateOf(false) }
 
             Text(text = "Total Amount of Drives = $drives", modifier = Modifier.padding(10.dp))
 
