@@ -292,7 +292,6 @@ fun DrivingScreen() {
                                 driveDao.insert(
                                     Drive(
                                         id = randomID(),
-                                        driveNumber = drives,
                                         duration = elapsedDrivingTimeSeconds,
                                         startTime = startTime,
                                         endTime = endTime,
@@ -384,7 +383,6 @@ data class Drive (
     @PrimaryKey
     val id: String = "",
 
-    val driveNumber: Int,
     val date: String = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date()),
     val duration: Long,
     val startTime: Long,
