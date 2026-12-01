@@ -367,7 +367,12 @@ fun DrivingLogScreen() {
                             scope.launch {
                                 driveDao.delete(drive)
                             }
-                        }
+                        },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color.Gray,
+                            contentColor = Color.White
+                        ),
+                        modifier = Modifier.padding(10.dp)
                     ) {
                         Text("Delete")
                     }
