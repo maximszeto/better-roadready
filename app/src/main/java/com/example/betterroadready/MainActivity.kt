@@ -84,6 +84,7 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.compose.material3.ButtonDefaults
+import androidx.room3.Delete
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -333,6 +334,8 @@ fun DrivingScreen() {
 @Composable
 fun DrivingLogScreen() {
 
+    val scope = rememberCoroutineScope()
+
     val context = LocalContext.current
     val driveDao = remember {
         DriveDatabaseProvider.getDatabase(context).driveDao()
@@ -355,9 +358,20 @@ fun DrivingLogScreen() {
             }
 
             items(drives) { drive ->
-                Text(text = if (drive.isNightDrive) "${drive.date} Duration: ${formatTime(drive.duration)}, Night Drive"
-                else "${drive.date} Duration: ${formatTime(drive.duration)}"
-                )
+                Row {
+                    Text(text = if (drive.isNightDrive) "${drive.date} Duration: ${formatTime(drive.duration)}, Night Drive"
+                    else "${drive.date} Duration: ${formatTime(drive.duration)}")
+
+                    Button(
+                        onClick = {
+                            scope.launch {
+                                driveDao.delete(drive)
+                            }
+                        }
+                    ) {
+                        Text("Delete")
+                    }
+                }
             }
         }
     }
@@ -402,6 +416,9 @@ interface DriveDao {
 
     @Query("SELECT COUNT(*) FROM drives")
     fun observeDriveCount(): Flow<Int>
+
+    @Delete
+    suspend fun delete(drive: Drive)
 }
 
 @Database(
