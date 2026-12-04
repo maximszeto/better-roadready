@@ -358,7 +358,9 @@ fun DrivingLogScreen() {
             }
 
             items(drives) { drive ->
-                Column {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
                     Text(text = if (drive.isNightDrive) "${drive.date} Duration: ${formatTime(drive.duration)}, Night Drive"
                     else "${drive.date} Duration: ${formatTime(drive.duration)}")
 
