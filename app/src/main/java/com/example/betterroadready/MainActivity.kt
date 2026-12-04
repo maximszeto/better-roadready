@@ -257,7 +257,7 @@ fun DrivingScreen() {
 
             val elapsedDrivingTimeSeconds = elapsedDrivingTime / 1000
 
-            Text(text = formatTime(elapsedDrivingTimeSeconds))
+            Text(text = formatDuration(elapsedDrivingTimeSeconds))
 
             Button(
                 onClick = {
@@ -364,8 +364,8 @@ fun DrivingLogScreen() {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Text(text = if (drive.isNightDrive) "${drive.date}: Start Time: ${formatTime(drive.startTime)}, End Time: ${formatTime(drive.endTime)} Duration: ${formatTime(drive.duration)}, Night Drive"
-                    else "${drive.date}: Start Time: ${formatTime(drive.startTime)}, End Time: ${formatTime(drive.endTime)} Duration: ${formatTime(drive.duration)}")
+                    Text(text = if (drive.isNightDrive) "${drive.date}: Start Time: ${formatDuration(drive.startTime)}, End Time: ${formatDuration(drive.endTime)} Duration: ${formatDuration(drive.duration)}, Night Drive"
+                    else "${drive.date}: Start Time: ${formatDuration(drive.startTime)}, End Time: ${formatDuration(drive.endTime)} Duration: ${formatDuration(drive.duration)}")
 
                     Button(
                         onClick = {
@@ -387,7 +387,7 @@ fun DrivingLogScreen() {
     }
 }
 
-fun formatTime(totalSeconds: Long): String {
+fun formatDuration(totalSeconds: Long): String {
     val hours = totalSeconds / 3600
     val minutes = (totalSeconds % 3600) / 60
     val seconds = totalSeconds % 60
