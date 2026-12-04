@@ -85,6 +85,9 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.compose.material3.ButtonDefaults
 import androidx.room3.Delete
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -361,8 +364,8 @@ fun DrivingLogScreen() {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Text(text = if (drive.isNightDrive) "${drive.date} Duration: ${formatTime(drive.duration)}, Night Drive"
-                    else "${drive.date} Duration: ${formatTime(drive.duration)}")
+                    Text(text = if (drive.isNightDrive) "${drive.date}: Start Time: ${formatTime(drive.startTime)}, End Time: ${formatTime(drive.endTime)} Duration: ${formatTime(drive.duration)}, Night Drive"
+                    else "${drive.date}: Start Time: ${formatTime(drive.startTime)}, End Time: ${formatTime(drive.endTime)} Duration: ${formatTime(drive.duration)}")
 
                     Button(
                         onClick = {
