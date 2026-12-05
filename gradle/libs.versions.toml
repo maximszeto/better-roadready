@@ -12,6 +12,7 @@ navigationCompose = "2.10.2"
 material-icons-extended = "1.7.8"
 room3 = "3.0.3"
 ksp = "2.3.6"
+desugarJdkLibs = "2.1.5"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -32,6 +33,7 @@ navCompose = { group = "androidx.navigation", name = "navigation-compose", versi
 materialIconsExtended = { module = "androidx.compose.material:material-icons-extended", version.ref = "material-icons-extended" }
 androidx-room3-runtime = { group = "androidx.room3", name = "room3-runtime", version.ref = "room3" }
 androidx-room3-compiler = { group = "androidx.room3", name = "room3-compiler", version.ref = "room3" }
+desugar-jdk-libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugarJdkLibs" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
