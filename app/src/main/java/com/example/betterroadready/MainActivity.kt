@@ -238,6 +238,8 @@ fun DrivingScreen() {
 
             var elapsedDrivingTime by remember { mutableLongStateOf(0L) }
 
+            var timerStartElapsed by remember { mutableLongStateOf(0L) }
+
             var isDriving by remember { mutableStateOf(false) }
 
             val driveCount by driveDao.observeDriveCount().collectAsState(initial = 0)
@@ -288,7 +290,7 @@ fun DrivingScreen() {
                         * adding one to the drives */
 
                         if (!isDriving) {
-                            endTime = SystemClock.elapsedRealtime()
+                            endTime = System.currentTimeMillis()
 
 
                             scope.launch {
@@ -307,7 +309,8 @@ fun DrivingScreen() {
                            * we will not reset and the user can see their time. */
                         } else {
                             elapsedDrivingTime = 0
-                            startTime = SystemClock.elapsedRealtime()
+                            startTime = System.currentTimeMillis()
+                            timerStartElapsed = SystemClock.elapsedRealtime()
                         }
                     },
                     colors = ButtonDefaults.buttonColors(
@@ -324,9 +327,9 @@ fun DrivingScreen() {
             /* This is a coroutine that is asynchronous from the rest of the program
             * if isDriving is true we will delay a second and then add one to the driving time
             * which is 1 more second*/
-            LaunchedEffect(isDriving, startTime) {
+            LaunchedEffect(isDriving, timerStartElapsed) {
                 while (isDriving) {
-                    elapsedDrivingTime = SystemClock.elapsedRealtime() - startTime
+                    elapsedDrivingTime = SystemClock.elapsedRealtime() - timerStartElapsed
                     delay(1.seconds)
                 }
             }
@@ -364,8 +367,8 @@ fun DrivingLogScreen() {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Text(text = if (drive.isNightDrive) "${drive.date}: Start Time: ${formatDuration(drive.startTime)}, End Time: ${formatDuration(drive.endTime)} Duration: ${formatDuration(drive.duration)}, Night Drive"
-                    else "${drive.date}: Start Time: ${formatDuration(drive.startTime)}, End Time: ${formatDuration(drive.endTime)} Duration: ${formatDuration(drive.duration)}")
+                    Text(text = if (drive.isNightDrive) "${drive.date}: Start Time: ${formatTime(drive.startTime)}, End Time: ${formatTime(drive.endTime)} Duration: ${formatDuration(drive.duration)}, Night Drive"
+                    else "${drive.date}: Start Time: ${formatTime(drive.startTime)}, End Time: ${formatTime(drive.endTime)} Duration: ${formatDuration(drive.duration)}")
 
                     Button(
                         onClick = {
@@ -397,6 +400,13 @@ fun formatDuration(totalSeconds: Long): String {
         minutes,
         seconds
     )
+}
+
+fun formatTime(timestampMillis: Long): String {
+    val formatter = DateTimeFormatter.ofPattern("h:mm a", Locale.getDefault())
+        .withZone(ZoneId.systemDefault())
+
+    return formatter.format(Instant.ofEpochMilli(timestampMillis)).lowercase()
 }
 
 fun randomID(): String = UUID.randomUUID().toString()
