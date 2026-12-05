@@ -41,6 +41,15 @@ android {
     buildFeatures {
         compose = true
     }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17 // or VERSION_1_8 / VERSION_11
+        targetCompatibility = JavaVersion.VERSION_17 // keep whatever your project already uses
+
+        // Add this line:
+        isCoreLibraryDesugaringEnabled = true
+    }
+
 }
 
 dependencies {
@@ -63,4 +72,5 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     implementation(libs.androidx.room3.runtime)
     ksp(libs.androidx.room3.compiler)
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
 }
