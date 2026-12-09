@@ -207,6 +207,24 @@ fun HomeScreen() {
 
             Spacer(modifier = Modifier.weight(1f))
 
+            val scope = rememberCoroutineScope()
+
+            val context = LocalContext.current
+            val driveDao = remember {
+                DriveDatabaseProvider.getDatabase(context).driveDao()
+            }
+
+            val drives by driveDao.observeAllDrives()
+                .collectAsState(initial = emptyList())
+
+            var totalDrivingTime by remember { mutableStateOf("") }
+
+            for ((_, _, duration) in drives) {
+                totalDrivingTime += formatDuration(duration)
+            }
+
+            Text(text = "Total Hours: $totalDrivingTime")
+
         }
     }
 }
