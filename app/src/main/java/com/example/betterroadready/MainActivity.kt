@@ -217,13 +217,9 @@ fun HomeScreen() {
             val drives by driveDao.observeAllDrives()
                 .collectAsState(initial = emptyList())
 
-            var totalDrivingTime by remember { mutableStateOf("") }
+            val totalDrivingTime = drives.sumOf { it.duration }
 
-            for ((_, _, duration) in drives) {
-                totalDrivingTime += formatDuration(duration)
-            }
-
-            Text(text = "Total Hours: $totalDrivingTime")
+            Text(text = "Total Hours: ${formatDuration(totalDrivingTime)}")
 
         }
     }
