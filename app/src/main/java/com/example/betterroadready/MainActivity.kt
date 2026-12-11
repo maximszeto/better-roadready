@@ -205,8 +205,6 @@ fun HomeScreen() {
         {
             Text(text = "Better RoadReady")
 
-            Spacer(modifier = Modifier.weight(1f))
-
             val scope = rememberCoroutineScope()
 
             val context = LocalContext.current
@@ -221,6 +219,7 @@ fun HomeScreen() {
 
             Text(text = "Total Driving Hours: ${formatDuration(totalDrivingTime)}")
 
+            Spacer(modifier = Modifier.weight(1f))
         }
     }
 }
