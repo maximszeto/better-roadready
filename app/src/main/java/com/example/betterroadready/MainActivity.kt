@@ -219,7 +219,7 @@ fun HomeScreen() {
 
             val totalDrivingTime = drives.sumOf { it.duration }
 
-            Text(text = "Total Hours: ${formatDuration(totalDrivingTime)}")
+            Text(text = "Total Driving Hours: ${formatDuration(totalDrivingTime)}")
 
         }
     }
